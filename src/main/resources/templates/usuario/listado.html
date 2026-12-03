@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{layout/plantilla :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container py-5">
+
+            <div class="d-flex justify-content-between
+                 align-items-center flex-wrap gap-3 mb-4">
+
+                <h2 class="titulo mb-0">
+                    <i class="bi bi-people"></i>
+                    Gestión de usuarios
+                </h2>
+
+                <section th:replace="~{usuario/fragmentos :: botonAgregar}">
+                </section>
+
+            </div>
+
+            <section th:replace="~{usuario/fragmentos :: mensajes}">
+            </section>
+
+            <div class="row mb-4">
+
+                <div class="col-md-4">
+
+                    <div class="card p-3">
+
+                        <h5>Total de usuarios</h5>
+
+                        <h2 class="titulo"
+                            th:text="${totalUsuarios}">
+                            0
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card p-3">
+
+                <div class="table-responsive">
+
+                    <table class="table table-dark table-striped
+                           table-hover align-middle mb-0">
+
+                        <thead>
+
+                            <tr class="text-warning">
+
+                                <th>#</th>
+                                <th>Nombre completo</th>
+                                <th>Correo electrónico</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th class="text-center">Acciones</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="u, contador : ${usuarios}">
+
+                                <td th:text="${contador.count}"></td>
+
+                                <td th:text="${u.nombre}"></td>
+
+                                <td th:text="${u.email}"></td>
+
+                                <td>
+
+                                    <span class="badge"
+                                          th:classappend="${u.rol.nombre == 'ADMIN' ? 'bg-warning text-dark' : 'bg-primary'}"
+                                          th:text="${u.rol.nombre}">
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <span th:if="${u.activo}"
+                                          class="badge bg-success">
+                                        Activo
+                                    </span>
+
+                                    <span th:unless="${u.activo}"
+                                          class="badge bg-danger">
+                                        Inactivo
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <div class="d-flex gap-2
+                                         justify-content-center">
+
+                                        <a th:href="@{/admin/usuarios/detalle/{id}(id=${u.id})}"
+                                           class="btn btn-info btn-sm"
+                                           title="Consultar">
+
+                                            <i class="bi bi-eye"></i>
+
+                                        </a>
+
+                                        <a th:href="@{/admin/usuarios/modificar/{id}(id=${u.id})}"
+                                           class="btn btn-warning btn-sm"
+                                           title="Modificar">
+
+                                            <i class="bi bi-pencil-square"></i>
+
+                                        </a>
+
+                                        <form th:action="@{/admin/usuarios/estado/{id}(id=${u.id})}"
+                                              method="post"
+                                              onsubmit="return confirm('¿Desea cambiar el estado de este usuario?');">
+
+                                            <button type="submit"
+                                                    class="btn btn-sm"
+                                                    th:classappend="${u.activo ? 'btn-danger' : 'btn-success'}"
+                                                    th:title="${u.activo ? 'Desactivar' : 'Activar'}"
+                                                    th:disabled="${u.email.equalsIgnoreCase(#authentication.name)}">
+
+                                                <i class="bi bi-power"></i>
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(usuarios)}">
+
+                                <td colspan="6"
+                                    class="text-center py-4">
+
+                                    No hay usuarios registrados.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <section th:replace="~{usuario/fragmentos :: agregarUsuario}">
+            </section>
+
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+
+    </body>
+
+</html>
+

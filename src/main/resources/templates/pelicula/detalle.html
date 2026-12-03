@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{layout/plantilla :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container py-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-8">
+
+                    <div class="card shadow">
+
+                        <div class="card-header">
+
+                            <h2 class="titulo mb-0">
+
+                                <i class="bi bi-film"></i>
+                                Detalle de película
+
+                            </h2>
+
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <h2 class="titulo"
+                                th:text="${pelicula.titulo}">
+                            </h2>
+
+                            <hr>
+
+                            <p>
+                                <strong>Identificador:</strong>
+
+                                <span th:text="${pelicula.id}"></span>
+                            </p>
+
+                            <p>
+                                <strong>Género:</strong>
+
+                                <span th:text="${pelicula.genero}"></span>
+                            </p>
+
+                            <p>
+                                <strong>Duración:</strong>
+
+                                <span th:text="${pelicula.duracionMin + ' minutos'}">
+                                </span>
+                            </p>
+
+                            <p>
+
+                                <strong>Estado:</strong>
+
+                                <span th:if="${pelicula.activa}"
+                                      class="badge bg-success">
+                                    Activa
+                                </span>
+
+                                <span th:unless="${pelicula.activa}"
+                                      class="badge bg-danger">
+                                    Inactiva
+                                </span>
+
+                            </p>
+
+                            <hr>
+
+                            <h5 class="titulo">Sinopsis</h5>
+
+                            <p th:text="${pelicula.sinopsis}"></p>
+
+                        </div>
+
+                        <div class="card-footer
+                             d-flex justify-content-between">
+
+                            <a th:href="@{/admin/peliculas}"
+                               class="btn btn-secondary">
+
+                                <i class="bi bi-arrow-left"></i>
+                                Regresar
+
+                            </a>
+
+                            <a th:href="@{/admin/peliculas/modificar/{id}(id=${pelicula.id})}"
+                               class="btn btn-warning">
+
+                                <i class="bi bi-pencil-square"></i>
+                                Modificar
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+
+    </body>
+
+</html>
+

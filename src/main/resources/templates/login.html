@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{layout/plantilla :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container py-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-7 col-lg-5">
+
+                    <div class="card shadow">
+
+                        <div class="card-body p-4">
+
+                            <div class="text-center mb-4">
+
+                                <i class="bi bi-camera-reels
+                                   display-3 text-warning"></i>
+
+                                <h2 class="titulo mt-3">
+                                    Cine Luciérnaga
+                                </h2>
+
+                                <h4>Iniciar sesión</h4>
+
+                                <p>
+                                    Ingresa a tu cuenta y disfruta
+                                    de nuestras funciones.
+                                </p>
+
+                            </div>
+
+                            <div th:if="${todoOk}"
+                                 class="alert alert-success alert-dismissible fade show"
+                                 role="alert">
+
+                                <i class="bi bi-check-circle"></i>
+
+                                <span th:text="${todoOk}"></span>
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="alert"
+                                        aria-label="Cerrar">
+                                </button>
+
+                            </div>
+
+                            <div th:if="${param.error}"
+                                 class="alert alert-danger">
+
+                                <i class="bi bi-exclamation-triangle"></i>
+
+                                Correo electrónico o contraseña incorrectos,
+                                o cuenta desactivada.
+
+                            </div>
+
+                            <div th:if="${param.logout}"
+                                 class="alert alert-success">
+
+                                <i class="bi bi-check-circle"></i>
+
+                                Sesión cerrada correctamente.
+
+                            </div>
+
+                            <form th:action="@{/login}" method="post">
+
+                                <div class="mb-3">
+
+                                    <label for="email"
+                                           class="form-label">
+
+                                        Correo electrónico
+
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <span class="input-group-text">
+
+                                            <i class="bi bi-envelope"></i>
+
+                                        </span>
+
+                                        <input type="email"
+                                               class="form-control"
+                                               id="email"
+                                               name="email"
+                                               maxlength="200"
+                                               autocomplete="username"
+                                               placeholder="Ingrese su correo"
+                                               required
+                                               autofocus>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="mb-4">
+
+                                    <label for="password"
+                                           class="form-label">
+
+                                        Contraseña
+
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <span class="input-group-text">
+
+                                            <i class="bi bi-lock"></i>
+
+                                        </span>
+
+                                        <input type="password"
+                                               class="form-control"
+                                               id="password"
+                                               name="password"
+                                               autocomplete="current-password"
+                                               placeholder="Ingrese su contraseña"
+                                               required>
+
+                                        <button type="button"
+                                                class="btn btn-outline-secondary"
+                                                aria-label="Mostrar u ocultar contraseña"
+                                                onclick="mostrarPassword(this)">
+
+                                            <i class="bi bi-eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <button type="submit"
+                                        class="btn btn-warning w-100">
+
+                                    <i class="bi bi-box-arrow-in-right"></i>
+                                    Iniciar sesión
+
+                                </button>
+
+                            </form>
+
+                            <hr class="my-4">
+
+                            <div class="text-center">
+
+                                <p>
+
+                                    ¿No tienes una cuenta?
+
+                                    <a th:href="@{/registro}"
+                                       class="text-warning">
+
+                                        Regístrate aquí
+
+                                    </a>
+
+                                </p>
+
+                                <a th:href="@{/inicio}"
+                                   class="btn btn-outline-secondary">
+
+                                    <i class="bi bi-arrow-left"></i>
+                                    Regresar al inicio
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+
+        <script>
+
+            function mostrarPassword(boton) {
+
+                const campo = document.getElementById("password");
+                const icono = boton.querySelector("i");
+
+                if (campo.type === "password") {
+
+                    campo.type = "text";
+                    icono.className = "bi bi-eye-slash";
+
+                } else {
+
+                    campo.type = "password";
+                    icono.className = "bi bi-eye";
+
+                }
+            }
+
+        </script>
+
+    </body>
+
+</html>

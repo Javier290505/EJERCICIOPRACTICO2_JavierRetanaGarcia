@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{layout/plantilla :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container py-5">
+
+            <!-- Bienvenida -->
+
+            <section class="card text-center p-5 mb-5"
+                     style="background: linear-gradient(135deg,
+                     #212121, #353015);">
+
+                <h1 class="titulo display-4">
+                    Bienvenidos a Cine Luciérnaga
+                </h1>
+
+                <p class="lead mt-3">
+                    Disfruta de grandes historias en la pantalla grande.
+                </p>
+
+                <p>
+                    Consulta nuestra cartelera y reserva tus entradas.
+                </p>
+
+                <div>
+                    <a th:href="@{/cartelera}"
+                       class="btn btn-warning btn-lg mt-3">
+
+                        <i class="bi bi-ticket-perforated"></i>
+                        Ver cartelera
+
+                    </a>
+                </div>
+
+            </section>
+
+            <!-- Opciones principales -->
+
+            <div class="row g-4 mb-5">
+
+                <div class="col-md-4">
+
+                    <div class="card p-4 text-center h-100">
+
+                        <i class="bi bi-film display-4 text-warning"></i>
+
+                        <h3 class="titulo mt-3">Cartelera</h3>
+
+                        <p>
+                            Descubre nuestras películas y próximas
+                            funciones.
+                        </p>
+
+                        <a th:href="@{/cartelera}"
+                           class="btn btn-outline-warning mt-auto">
+                            Ver películas
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card p-4 text-center h-100">
+
+                        <i class="bi bi-ticket-perforated
+                           display-4 text-warning"></i>
+
+                        <h3 class="titulo mt-3">Reservas</h3>
+
+                        <p>
+                            Reserva tus entradas y disfruta de
+                            una experiencia inolvidable.
+                        </p>
+
+                        <a th:href="@{/cartelera}"
+                           class="btn btn-outline-warning mt-auto">
+                            Reservar entradas
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card p-4 text-center h-100">
+
+                        <i class="bi bi-envelope
+                           display-4 text-warning"></i>
+
+                        <h3 class="titulo mt-3">Contacto</h3>
+
+                        <p>
+                            Comunícate con nosotros para resolver
+                            tus consultas.
+                        </p>
+
+                        <a th:href="@{/contacto}"
+                           class="btn btn-outline-warning mt-auto">
+                            Contáctanos
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <section class="card p-4 mb-4">
+
+                <h2 class="titulo text-center mb-4">
+                    <i class="bi bi-camera-reels"></i>
+                    Tráiler destacado
+                </h2>
+
+                <div class="ratio ratio-16x9">
+
+                    <iframe
+                        src="https://www.youtube.com/embed/tMCPLeDlkio"                        title="Tráiler destacado"
+                        allowfullscreen>
+                    </iframe>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+
+    </body>
+
+</html>

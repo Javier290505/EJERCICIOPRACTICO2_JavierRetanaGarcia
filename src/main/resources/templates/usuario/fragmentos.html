@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head>
+        <meta charset="UTF-8">
+    </head>
+
+    <body>
+
+        <section th:fragment="botonAgregar">
+
+            <button type="button"
+                    class="btn btn-warning"
+                    data-bs-toggle="modal"
+                    data-bs-target="#agregarUsuario">
+
+                <i class="bi bi-plus-circle"></i>
+                Agregar usuario
+
+            </button>
+
+        </section>
+
+        <section th:fragment="agregarUsuario">
+
+            <div class="modal fade"
+                 id="agregarUsuario"
+                 tabindex="-1"
+                 aria-hidden="true">
+
+                <div class="modal-dialog modal-lg">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h5 class="modal-title titulo">
+
+                                <i class="bi bi-person-plus"></i>
+                                Agregar usuario
+
+                            </h5>
+
+                            <button type="button"
+                                    class="btn-close btn-close-white"
+                                    data-bs-dismiss="modal">
+                            </button>
+
+                        </div>
+
+                        <form th:action="@{/admin/usuarios/guardar}"
+                              th:object="${usuario}"
+                              method="post">
+
+                            <div class="modal-body">
+
+                                <div class="mb-3">
+
+                                    <label for="nombre"
+                                           class="form-label">
+                                        Nombre completo
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           th:field="*{nombre}"
+                                           maxlength="150"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="email"
+                                           class="form-label">
+                                        Correo electrónico
+                                    </label>
+
+                                    <input type="email"
+                                           class="form-control"
+                                           th:field="*{email}"
+                                           maxlength="200"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="password"
+                                           class="form-label">
+                                        Contraseña
+                                    </label>
+
+                                    <input type="password"
+                                           class="form-control"
+                                           id="password"
+                                           name="password"
+                                           autocomplete="new-password"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="rolId"
+                                           class="form-label">
+                                        Rol
+                                    </label>
+
+                                    <select class="form-select"
+                                            id="rolId"
+                                            name="rol.id"
+                                            required>
+
+                                        <option value="">
+                                            Seleccione un rol
+                                        </option>
+
+                                        <option th:each="r : ${roles}"
+                                                th:value="${r.id}"
+                                                th:text="${r.nombre}">
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-check">
+
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           th:field="*{activo}">
+
+                                    <label class="form-check-label"
+                                           for="activo1">
+                                        Usuario activo
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button type="button"
+                                        class="btn btn-secondary"
+                                        data-bs-dismiss="modal">
+
+                                    <i class="bi bi-x-circle"></i>
+                                    Cancelar
+
+                                </button>
+
+                                <button type="submit"
+                                        class="btn btn-warning">
+
+                                    <i class="bi bi-save"></i>
+                                    Guardar
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section th:fragment="mensajes">
+
+            <div th:if="${todoOk}"
+                 class="alert alert-success alert-dismissible fade show">
+
+                <i class="bi bi-check-circle"></i>
+
+                <span th:text="${todoOk}"></span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+            <div th:if="${error}"
+                 class="alert alert-danger alert-dismissible fade show">
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+                <span th:text="${error}"></span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+        </section>
+
+    </body>
+
+</html>
+

@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{layout/plantilla :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container py-5">
+
+            <h1 class="titulo mb-3">
+                <i class="bi bi-film"></i>
+                Cartelera
+            </h1>
+
+            <p class="lead mb-4">
+                Descubre nuestras próximas funciones
+                y reserva tus entradas.
+            </p>
+
+            <div class="card p-4 mb-4">
+
+                <form th:action="@{/cartelera}" method="get">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+
+                            <label for="titulo" class="form-label">
+                                Título
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="titulo"
+                                   name="titulo"
+                                   th:value="${titulo}"
+                                   placeholder="Buscar película">
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <label for="genero" class="form-label">
+                                Género
+                            </label>
+
+                            <select class="form-select"
+                                    id="genero"
+                                    name="genero">
+
+                                <option value="">Todos los géneros</option>
+
+                                <option th:each="g : ${generos}"
+                                        th:value="${g}"
+                                        th:text="${g}"
+                                        th:selected="${g == genero}">
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <label for="fecha" class="form-label">
+                                Fecha
+                            </label>
+
+                            <input type="date"
+                                   class="form-control"
+                                   id="fecha"
+                                   name="fecha"
+                                   th:value="${fecha}">
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-end
+                         gap-2 mt-4">
+
+                        <a th:href="@{/cartelera}"
+                           class="btn btn-secondary">
+
+                            <i class="bi bi-x-circle"></i>
+                            Limpiar
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-warning">
+
+                            <i class="bi bi-search"></i>
+                            Buscar
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div th:if="${todoOk}"
+                 class="alert alert-success"
+                 th:text="${todoOk}">
+            </div>
+
+            <div th:if="${error}"
+                 class="alert alert-danger"
+                 th:text="${error}">
+            </div>
+
+            <p class="mb-4">
+
+                Funciones encontradas:
+
+                <strong class="text-warning"
+                        th:text="${totalFunciones}">
+                </strong>
+
+            </p>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4"
+                     th:each="f : ${funciones}">
+
+                    <div class="card h-100 shadow">
+
+                        <div class="text-center py-4"
+                             style="background: linear-gradient(
+                             135deg, #212121, #353015);">
+
+                            <i class="bi bi-camera-reels
+                               display-1 text-warning"></i>
+
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <h3 class="titulo"
+                                th:text="${f.pelicula.titulo}">
+                            </h3>
+
+                            <p class="text-light">
+
+                                <span th:text="${f.pelicula.genero}"></span>
+
+                                |
+
+                                <span th:text="${f.pelicula.duracionMin + ' min'}">
+                                </span>
+
+                            </p>
+
+                            <p th:text="${f.pelicula.sinopsis}"></p>
+
+                            <hr>
+
+                            <p>
+
+                                <i class="bi bi-geo-alt text-warning"></i>
+
+                                <strong>Sala:</strong>
+
+                                <span th:text="${f.sala}"></span>
+
+                            </p>
+
+                            <p>
+
+                                <i class="bi bi-calendar-event text-warning"></i>
+
+                                <strong>Fecha:</strong>
+
+                                <span th:text="${#temporals.format(f.fechaHora, 'dd/MM/yyyy')}">
+                                </span>
+
+                            </p>
+
+                            <p>
+
+                                <i class="bi bi-clock text-warning"></i>
+
+                                <strong>Hora:</strong>
+
+                                <span th:text="${#temporals.format(f.fechaHora, 'HH:mm')}">
+                                </span>
+
+                            </p>
+
+                            <h4 class="titulo"
+                                th:text="${'₡' + #numbers.formatDecimal(f.precio, 1, 'POINT', 2, 'COMMA')}">
+                            </h4>
+
+                            <p th:if="${disponibilidades[f.id] > 0}"
+                               class="text-success">
+
+                                <i class="bi bi-check-circle"></i>
+
+                                <span th:text="${disponibilidades[f.id]}"></span>
+
+                                entradas disponibles
+
+                            </p>
+
+                            <p th:unless="${disponibilidades[f.id] > 0}"
+                               class="text-danger">
+
+                                <i class="bi bi-x-circle"></i>
+                                Entradas agotadas
+
+                            </p>
+
+                        </div>
+
+                        <div class="card-footer p-3">
+
+                            <div th:if="${disponibilidades[f.id] > 0}">
+
+                                <a th:if="${#authorization.expression('hasRole(''USUARIO'')')}"
+                                   th:href="@{/reservas/nueva/{id}(id=${f.id})}"
+                                   class="btn btn-warning w-100">
+
+                                    <i class="bi bi-ticket-perforated"></i>
+                                    Reservar entradas
+
+                                </a>
+
+                                <a th:if="${#authorization.expression('isAnonymous()')}"
+                                   th:href="@{/login}"
+                                   class="btn btn-outline-warning w-100">
+
+                                    <i class="bi bi-box-arrow-in-right"></i>
+                                    Iniciar sesión para reservar
+
+                                </a>
+
+                            </div>
+
+                            <button th:unless="${disponibilidades[f.id] > 0}"
+                                    class="btn btn-secondary w-100"
+                                    disabled>
+
+                                Entradas agotadas
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div th:if="${#lists.isEmpty(funciones)}"
+                 class="card text-center p-5">
+
+                <i class="bi bi-search display-4 text-warning"></i>
+
+                <h3 class="titulo mt-3">
+                    No se encontraron funciones
+                </h3>
+
+                <p>
+                    Intente modificar los filtros de búsqueda.
+                </p>
+
+                <div>
+
+                    <a th:href="@{/cartelera}"
+                       class="btn btn-warning">
+
+                        Ver todas las funciones
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+
+    </body>
+
+</html>
+

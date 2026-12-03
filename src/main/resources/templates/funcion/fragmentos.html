@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head>
+        <meta charset="UTF-8">
+    </head>
+
+    <body>
+
+        <section th:fragment="botonAgregar">
+
+            <button type="button"
+                    class="btn btn-warning"
+                    data-bs-toggle="modal"
+                    data-bs-target="#agregarFuncion">
+
+                <i class="bi bi-plus-circle"></i>
+                Agregar función
+
+            </button>
+
+        </section>
+
+        <section th:fragment="agregarFuncion">
+
+            <div class="modal fade"
+                 id="agregarFuncion"
+                 tabindex="-1"
+                 aria-hidden="true">
+
+                <div class="modal-dialog modal-lg">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h5 class="modal-title titulo">
+
+                                <i class="bi bi-calendar-event"></i>
+                                Agregar función
+
+                            </h5>
+
+                            <button type="button"
+                                    class="btn-close btn-close-white"
+                                    data-bs-dismiss="modal">
+                            </button>
+
+                        </div>
+
+                        <form th:action="@{/admin/funciones/guardar}"
+                              th:object="${funcion}"
+                              method="post">
+
+                            <div class="modal-body">
+
+                                <div class="mb-3">
+
+                                    <label for="peliculaId"
+                                           class="form-label">
+                                        Película
+                                    </label>
+
+                                    <select class="form-select"
+                                            id="peliculaId"
+                                            name="pelicula.id"
+                                            required>
+
+                                        <option value="">
+                                            Seleccione una película
+                                        </option>
+
+                                        <option th:each="p : ${peliculas}"
+                                                th:value="${p.id}"
+                                                th:text="${p.titulo + (p.activa ? '' : ' (Inactiva)')}">
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="sala"
+                                           class="form-label">
+                                        Sala
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           th:field="*{sala}"
+                                           placeholder="Ejemplo: Sala 1"
+                                           maxlength="50"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="fechaHora"
+                                           class="form-label">
+                                        Fecha y hora
+                                    </label>
+
+                                    <input type="datetime-local"
+                                           class="form-control"
+                                           th:field="*{fechaHora}"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="precio"
+                                           class="form-label">
+                                        Precio de la entrada (₡)
+                                    </label>
+
+                                    <input type="number"
+                                           class="form-control"
+                                           th:field="*{precio}"
+                                           min="0"
+                                           max="99999999.99"
+                                           step="0.01"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="capacidad"
+                                           class="form-label">
+                                        Capacidad de la sala
+                                    </label>
+
+                                    <input type="number"
+                                           class="form-control"
+                                           th:field="*{capacidad}"
+                                           min="1"
+                                           max="65535"
+                                           required>
+
+                                </div>
+
+                                <div class="form-check">
+
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           th:field="*{activa}">
+
+                                    <label class="form-check-label"
+                                           for="activa1">
+                                        Función activa
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button type="button"
+                                        class="btn btn-secondary"
+                                        data-bs-dismiss="modal">
+
+                                    <i class="bi bi-x-circle"></i>
+                                    Cancelar
+
+                                </button>
+
+                                <button type="submit"
+                                        class="btn btn-warning">
+
+                                    <i class="bi bi-save"></i>
+                                    Guardar
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section th:fragment="mensajes">
+
+            <div th:if="${todoOk}"
+                 class="alert alert-success alert-dismissible fade show">
+
+                <i class="bi bi-check-circle"></i>
+
+                <span th:text="${todoOk}"></span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+            <div th:if="${error}"
+                 class="alert alert-danger alert-dismissible fade show">
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+                <span th:text="${error}"></span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+        </section>
+
+    </body>
+
+</html>
+

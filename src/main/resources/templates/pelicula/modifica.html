@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{layout/plantilla :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container py-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-8">
+
+                    <div class="card shadow">
+
+                        <div class="card-header">
+
+                            <h2 class="titulo mb-0">
+                                <i class="bi bi-pencil-square"></i>
+                                Modificar película
+                            </h2>
+
+                        </div>
+
+                        <form th:action="@{/admin/peliculas/guardar}"
+                              th:object="${pelicula}"
+                              method="post">
+
+                            <input type="hidden" th:field="*{id}">
+
+                            <div class="card-body p-4">
+
+                                <div class="mb-3">
+
+                                    <label for="titulo"
+                                           class="form-label">
+                                        Título
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           th:field="*{titulo}"
+                                           maxlength="150"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="genero"
+                                           class="form-label">
+                                        Género
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           th:field="*{genero}"
+                                           maxlength="80"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="duracionMin"
+                                           class="form-label">
+                                        Duración en minutos
+                                    </label>
+
+                                    <input type="number"
+                                           class="form-control"
+                                           th:field="*{duracionMin}"
+                                           min="1"
+                                           max="65535"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="sinopsis"
+                                           class="form-label">
+                                        Sinopsis
+                                    </label>
+
+                                    <textarea class="form-control"
+                                              th:field="*{sinopsis}"
+                                              rows="5"
+                                              maxlength="1000"
+                                              required>
+                                    </textarea>
+
+                                </div>
+
+                                <div class="form-check">
+
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           th:field="*{activa}">
+
+                                    <label class="form-check-label"
+                                           for="activa1">
+                                        Película activa
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="card-footer
+                                 d-flex justify-content-between">
+
+                                <a th:href="@{/admin/peliculas}"
+                                   class="btn btn-secondary">
+
+                                    <i class="bi bi-arrow-left"></i>
+                                    Regresar
+
+                                </a>
+
+                                <button type="submit"
+                                        class="btn btn-warning">
+
+                                    <i class="bi bi-save"></i>
+                                    Guardar cambios
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+
+    </body>
+
+</html>
+

@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head>
+        <meta charset="UTF-8">
+    </head>
+
+    <body>
+
+        <section th:fragment="botonAgregar">
+
+            <button type="button"
+                    class="btn btn-warning"
+                    data-bs-toggle="modal"
+                    data-bs-target="#agregarPelicula">
+
+                <i class="bi bi-plus-circle"></i>
+                Agregar película
+
+            </button>
+
+        </section>
+
+        <section th:fragment="agregarPelicula">
+
+            <div class="modal fade"
+                 id="agregarPelicula"
+                 tabindex="-1"
+                 aria-labelledby="tituloAgregarPelicula"
+                 aria-hidden="true">
+
+                <div class="modal-dialog modal-lg">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h5 class="modal-title titulo"
+                                id="tituloAgregarPelicula">
+
+                                <i class="bi bi-film"></i>
+                                Agregar película
+
+                            </h5>
+
+                            <button type="button"
+                                    class="btn-close btn-close-white"
+                                    data-bs-dismiss="modal">
+                            </button>
+
+                        </div>
+
+                        <form th:action="@{/admin/peliculas/guardar}"
+                              th:object="${pelicula}"
+                              method="post">
+
+                            <div class="modal-body">
+
+                                <div class="mb-3">
+
+                                    <label for="titulo"
+                                           class="form-label">
+                                        Título
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           th:field="*{titulo}"
+                                           maxlength="150"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="genero"
+                                           class="form-label">
+                                        Género
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           th:field="*{genero}"
+                                           maxlength="80"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="duracionMin"
+                                           class="form-label">
+                                        Duración en minutos
+                                    </label>
+
+                                    <input type="number"
+                                           class="form-control"
+                                           th:field="*{duracionMin}"
+                                           min="1"
+                                           max="65535"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="sinopsis"
+                                           class="form-label">
+                                        Sinopsis
+                                    </label>
+
+                                    <textarea class="form-control"
+                                              th:field="*{sinopsis}"
+                                              rows="4"
+                                              maxlength="1000"
+                                              required>
+                                    </textarea>
+
+                                </div>
+
+                                <div class="form-check">
+
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           th:field="*{activa}">
+
+                                    <label class="form-check-label"
+                                           for="activa1">
+                                        Película activa
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button type="button"
+                                        class="btn btn-secondary"
+                                        data-bs-dismiss="modal">
+
+                                    <i class="bi bi-x-circle"></i>
+                                    Cancelar
+
+                                </button>
+
+                                <button type="submit"
+                                        class="btn btn-warning">
+
+                                    <i class="bi bi-save"></i>
+                                    Guardar
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section th:fragment="mensajes">
+
+            <div th:if="${todoOk}"
+                 class="alert alert-success alert-dismissible fade show">
+
+                <i class="bi bi-check-circle"></i>
+
+                <span th:text="${todoOk}"></span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+            <div th:if="${error}"
+                 class="alert alert-danger alert-dismissible fade show">
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+                <span th:text="${error}"></span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+        </section>
+
+    </body>
+
+</html>
+

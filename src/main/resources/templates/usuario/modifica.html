@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{layout/plantilla :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container py-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-8">
+
+                    <div class="card shadow">
+
+                        <div class="card-header">
+
+                            <h2 class="titulo mb-0">
+                                <i class="bi bi-pencil-square"></i>
+                                Modificar usuario
+                            </h2>
+
+                        </div>
+
+                        <form th:action="@{/admin/usuarios/guardar}"
+                              th:object="${usuario}"
+                              method="post">
+
+                            <input type="hidden" th:field="*{id}">
+
+                            <div class="card-body p-4">
+
+                                <div class="mb-3">
+
+                                    <label for="nombre"
+                                           class="form-label">
+                                        Nombre completo
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           th:field="*{nombre}"
+                                           maxlength="150"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="email"
+                                           class="form-label">
+                                        Correo electrónico
+                                    </label>
+
+                                    <input type="email"
+                                           class="form-control"
+                                           th:field="*{email}"
+                                           maxlength="200"
+                                           th:readonly="${usuario.email.equalsIgnoreCase(#authentication.name)}"
+                                           required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="password"
+                                           class="form-label">
+                                        Nueva contraseña
+                                    </label>
+
+                                    <input type="password"
+                                           class="form-control"
+                                           id="password"
+                                           name="password"
+                                           autocomplete="new-password"
+                                           placeholder="Ingrese una nueva contraseña">
+
+                                    <small class="text-light">
+                                        Deje este campo vacío para conservar
+                                        la contraseña actual.
+                                    </small>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="rolId"
+                                           class="form-label">
+                                        Rol
+                                    </label>
+
+                                    <select class="form-select"
+                                            id="rolId"
+                                            name="rol.id"
+                                            required>
+
+                                        <option th:each="r : ${roles}"
+                                                th:value="${r.id}"
+                                                th:text="${r.nombre}"
+                                                th:selected="${r.id == usuario.rol.id}">
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-check">
+
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           th:field="*{activo}">
+
+                                    <label class="form-check-label"
+                                           for="activo1">
+                                        Usuario activo
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="card-footer
+                                 d-flex justify-content-between">
+
+                                <a th:href="@{/admin/usuarios}"
+                                   class="btn btn-secondary">
+
+                                    <i class="bi bi-arrow-left"></i>
+                                    Regresar
+
+                                </a>
+
+                                <button type="submit"
+                                        class="btn btn-warning">
+
+                                    <i class="bi bi-save"></i>
+                                    Guardar cambios
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+
+    </body>
+
+</html>
+

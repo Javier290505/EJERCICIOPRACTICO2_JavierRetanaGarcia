@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{layout/plantilla :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container py-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-8">
+
+                    <div class="card shadow">
+
+                        <div class="card-header">
+
+                            <h2 class="titulo mb-0">
+                                <i class="bi bi-person-circle"></i>
+                                Detalle de usuario
+                            </h2>
+
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <div class="text-center mb-4">
+
+                                <i class="bi bi-person-circle
+                                   display-1 text-warning"></i>
+
+                                <h2 class="titulo mt-3"
+                                    th:text="${usuario.nombre}">
+                                </h2>
+
+                            </div>
+
+                            <hr>
+
+                            <p>
+                                <strong>Identificador:</strong>
+
+                                <span th:text="${usuario.id}"></span>
+                            </p>
+
+                            <p>
+                                <strong>Nombre completo:</strong>
+
+                                <span th:text="${usuario.nombre}"></span>
+                            </p>
+
+                            <p>
+                                <strong>Correo electrónico:</strong>
+
+                                <span th:text="${usuario.email}"></span>
+                            </p>
+
+                            <p>
+                                <strong>Rol:</strong>
+
+                                <span class="badge"
+                                      th:classappend="${usuario.rol.nombre == 'ADMIN' ? 'bg-warning text-dark' : 'bg-primary'}"
+                                      th:text="${usuario.rol.nombre}">
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong>Estado:</strong>
+
+                                <span th:if="${usuario.activo}"
+                                      class="badge bg-success">
+                                    Activo
+                                </span>
+
+                                <span th:unless="${usuario.activo}"
+                                      class="badge bg-danger">
+                                    Inactivo
+                                </span>
+                            </p>
+
+                        </div>
+
+                        <div class="card-footer
+                             d-flex justify-content-between">
+
+                            <a th:href="@{/admin/usuarios}"
+                               class="btn btn-secondary">
+
+                                <i class="bi bi-arrow-left"></i>
+                                Regresar
+
+                            </a>
+
+                            <a th:href="@{/admin/usuarios/modificar/{id}(id=${usuario.id})}"
+                               class="btn btn-warning">
+
+                                <i class="bi bi-pencil-square"></i>
+                                Modificar
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+
+    </body>
+
+</html>
+

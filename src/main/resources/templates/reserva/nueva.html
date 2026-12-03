@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{layout/plantilla :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container py-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-8">
+
+                    <div class="card shadow">
+
+                        <div class="card-header">
+
+                            <h2 class="titulo mb-0">
+                                <i class="bi bi-ticket-perforated"></i>
+                                Reservar entradas
+                            </h2>
+
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <div th:if="${error}"
+                                 class="alert alert-danger"
+                                 th:text="${error}">
+                            </div>
+
+                            <div class="text-center mb-4">
+
+                                <i class="bi bi-camera-reels
+                                   display-1 text-warning"></i>
+
+                                <h2 class="titulo mt-3"
+                                    th:text="${funcion.pelicula.titulo}">
+                                </h2>
+
+                                <p th:text="${funcion.pelicula.sinopsis}">
+                                </p>
+
+                            </div>
+
+                            <hr>
+
+                            <p>
+                                <strong>Género:</strong>
+                                <span th:text="${funcion.pelicula.genero}">
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong>Duración:</strong>
+                                <span th:text="${funcion.pelicula.duracionMin + ' minutos'}">
+                                </span>
+                            </p>
+
+                            <p>
+                                <i class="bi bi-geo-alt text-warning"></i>
+                                <strong>Sala:</strong>
+                                <span th:text="${funcion.sala}"></span>
+                            </p>
+
+                            <p>
+                                <i class="bi bi-calendar-event text-warning"></i>
+                                <strong>Fecha:</strong>
+                                <span th:text="${#temporals.format(funcion.fechaHora, 'dd/MM/yyyy')}">
+                                </span>
+                            </p>
+
+                            <p>
+                                <i class="bi bi-clock text-warning"></i>
+                                <strong>Hora:</strong>
+                                <span th:text="${#temporals.format(funcion.fechaHora, 'HH:mm')}">
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong>Precio por entrada:</strong>
+
+                                <span class="text-warning"
+                                      th:text="${'₡' + #numbers.formatDecimal(funcion.precio, 1, 'POINT', 2, 'COMMA')}">
+                                </span>
+                            </p>
+
+                            <p class="text-success">
+
+                                <i class="bi bi-check-circle"></i>
+
+                                <strong th:text="${disponibilidad}">
+                                </strong>
+
+                                entradas disponibles
+
+                            </p>
+
+                            <hr>
+
+                            <form th:action="@{/reservas/guardar}"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="funcionId"
+                                       th:value="${funcion.id}">
+
+                                <input type="hidden"
+                                       id="precioEntrada"
+                                       th:value="${funcion.precio}">
+
+                                <div class="mb-4">
+
+                                    <label for="cantidad"
+                                           class="form-label">
+
+                                        Cantidad de entradas
+
+                                    </label>
+
+                                    <input type="number"
+                                           class="form-control"
+                                           id="cantidad"
+                                           name="cantidad"
+                                           min="1"
+                                           th:max="${disponibilidad}"
+                                           value="1"
+                                           oninput="calcularTotal()"
+                                           required>
+
+                                </div>
+
+                                <div class="card p-4 mb-4">
+
+                                    <div class="d-flex
+                                         justify-content-between
+                                         align-items-center">
+
+                                        <h5 class="mb-0">
+                                            Precio total
+                                        </h5>
+
+                                        <h2 class="titulo mb-0"
+                                            id="precioTotal"
+                                            th:text="${'₡' + #numbers.formatDecimal(funcion.precio, 1, 'POINT', 2, 'COMMA')}">
+                                        </h2>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="d-flex
+                                     justify-content-between gap-2">
+
+                                    <a th:href="@{/cartelera}"
+                                       class="btn btn-secondary">
+
+                                        <i class="bi bi-arrow-left"></i>
+                                        Regresar
+
+                                    </a>
+
+                                    <button type="submit"
+                                            class="btn btn-warning">
+
+                                        <i class="bi bi-check-circle"></i>
+                                        Confirmar reserva
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+
+        <script>
+
+            function calcularTotal() {
+
+                const precio = Number(
+                        document.getElementById("precioEntrada").value);
+
+                const cantidad = Number(
+                        document.getElementById("cantidad").value);
+
+                const total = precio * cantidad;
+
+                document.getElementById("precioTotal").textContent =
+                        new Intl.NumberFormat("es-CR", {
+                            style: "currency",
+                            currency: "CRC"
+                        }).format(total);
+            }
+
+        </script>
+
+    </body>
+
+</html>

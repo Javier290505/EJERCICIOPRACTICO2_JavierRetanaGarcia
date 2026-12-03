@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{layout/plantilla :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container py-5">
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-7 col-lg-5">
+
+                    <div class="card shadow">
+
+                        <div class="card-body p-4">
+
+                            <div class="text-center mb-4">
+
+                                <i class="bi bi-camera-reels
+                                   display-3 text-warning"></i>
+
+                                <h2 class="titulo mt-3">
+                                    Cine Luciérnaga
+                                </h2>
+
+                                <h4>Crear cuenta</h4>
+
+                                <p>
+                                    Regístrate y disfruta de
+                                    nuestras funciones.
+                                </p>
+
+                            </div>
+
+                            <div th:if="${error}"
+                                 class="alert alert-danger">
+
+                                <i class="bi bi-exclamation-triangle"></i>
+
+                                <span th:text="${error}"></span>
+
+                            </div>
+
+                            <form th:action="@{/registro}"
+                                  method="post">
+
+                                <div class="mb-3">
+
+                                    <label for="nombre"
+                                           class="form-label">
+
+                                        Nombre completo
+
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <span class="input-group-text">
+
+                                            <i class="bi bi-person"></i>
+
+                                        </span>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="nombre"
+                                               name="nombre"
+                                               maxlength="150"
+                                               autocomplete="name"
+                                               placeholder="Ingrese su nombre"
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="email"
+                                           class="form-label">
+
+                                        Correo electrónico
+
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <span class="input-group-text">
+
+                                            <i class="bi bi-envelope"></i>
+
+                                        </span>
+
+                                        <input type="email"
+                                               class="form-control"
+                                               id="email"
+                                               name="email"
+                                               maxlength="200"
+                                               autocomplete="email"
+                                               placeholder="Ingrese su correo"
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="password"
+                                           class="form-label">
+
+                                        Contraseña
+
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <span class="input-group-text">
+
+                                            <i class="bi bi-lock"></i>
+
+                                        </span>
+
+                                        <input type="password"
+                                               class="form-control"
+                                               id="password"
+                                               name="password"
+                                               minlength="8"
+                                               maxlength="72"
+                                               autocomplete="new-password"
+                                               placeholder="Mínimo 8 caracteres"
+                                               required>
+
+                                        <button type="button"
+                                                class="btn btn-outline-secondary"
+                                                aria-label="Mostrar u ocultar contraseña"
+                                                onclick="mostrarPassword('password', this)">
+
+                                            <i class="bi bi-eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="mb-4">
+
+                                    <label for="confirmarPassword"
+                                           class="form-label">
+
+                                        Confirmar contraseña
+
+                                    </label>
+
+                                    <div class="input-group">
+
+                                        <span class="input-group-text">
+
+                                            <i class="bi bi-lock"></i>
+
+                                        </span>
+
+                                        <input type="password"
+                                               class="form-control"
+                                               id="confirmarPassword"
+                                               name="confirmarPassword"
+                                               minlength="8"
+                                               maxlength="72"
+                                               autocomplete="new-password"
+                                               placeholder="Repita su contraseña"
+                                               required>
+
+                                        <button type="button"
+                                                class="btn btn-outline-secondary"
+                                                aria-label="Mostrar u ocultar confirmación"
+                                                onclick="mostrarPassword('confirmarPassword', this)">
+
+                                            <i class="bi bi-eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <button type="submit"
+                                        class="btn btn-warning w-100">
+
+                                    <i class="bi bi-person-plus"></i>
+                                    Crear cuenta
+
+                                </button>
+
+                            </form>
+
+                            <hr class="my-4">
+
+                            <div class="text-center">
+
+                                <p>
+
+                                    ¿Ya tienes una cuenta?
+
+                                    <a th:href="@{/login}"
+                                       class="text-warning">
+
+                                        Iniciar sesión
+
+                                    </a>
+
+                                </p>
+
+                                <a th:href="@{/inicio}"
+                                   class="btn btn-outline-secondary">
+
+                                    <i class="bi bi-arrow-left"></i>
+                                    Regresar al inicio
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer th:replace="~{layout/plantilla :: footer}"></footer>
+
+        <script>
+
+            function mostrarPassword(id, boton) {
+
+                const campo = document.getElementById(id);
+                const icono = boton.querySelector("i");
+
+                if (campo.type === "password") {
+
+                    campo.type = "text";
+                    icono.className = "bi bi-eye-slash";
+
+                } else {
+
+                    campo.type = "password";
+                    icono.className = "bi bi-eye";
+
+                }
+            }
+
+            const password = document.getElementById("password");
+
+            const confirmar = document.getElementById(
+                    "confirmarPassword");
+
+            function validarPassword() {
+
+                confirmar.setCustomValidity(
+                        password.value === confirmar.value
+                        ? ""
+                        : "Las contraseñas no coinciden.");
+            }
+
+            password.addEventListener("input", validarPassword);
+
+            confirmar.addEventListener("input", validarPassword);
+
+        </script>
+
+    </body>
+
+</html>
+
